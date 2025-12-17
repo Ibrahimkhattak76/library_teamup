@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_library_root"
+              name="Library"
+              sequence="10"
+              web_icon="library_teamup,static/description/icon.png"/>
+
+    <!-- Books Menu -->
+    <menuitem id="menu_library_books"
+              name="Books"
+              parent="menu_library_root"
+              action="action_library_book"
+              sequence="10"/>
+
+    <!-- Libraries Menu -->
+    <menuitem id="menu_library_libraries"
+              name="Libraries"
+              parent="menu_library_root"
+              action="action_library_library"
+              sequence="20"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_library_configuration"
+              name="Configuration"
+              parent="menu_library_root"
+              sequence="100"/>
+
+    <menuitem id="menu_library_author"
+              name="Authors"
+              parent="menu_library_configuration"
+              action="action_library_author"
+              sequence="10"/>
+
+    <menuitem id="menu_library_language"
+              name="Languages"
+              parent="menu_library_configuration"
+              action="action_library_language"
+              sequence="20"/>
+
+    <menuitem id="menu_library_category"
+              name="Categories"
+              parent="menu_library_configuration"
+              action="action_library_category"
+              sequence="30"/>
+</odoo>

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action for Books -->
+    <record id="action_report_library_book" model="ir.actions.report">
+        <field name="name">Book Report</field>
+        <field name="model">library.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_teamup.report_library_book_document</field>
+        <field name="report_file">library_teamup.report_library_book_document</field>
+        <field name="print_report_name">'%s' % (object.reference_no)</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Action for Books with Header/Footer -->
+    <record id="action_report_library_book_header" model="ir.actions.report">
+        <field name="name">Book Report (Header/Footer)</field>
+        <field name="model">library.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_teamup.report_library_book_document_header</field>
+        <field name="report_file">library_teamup.report_library_book_document_header</field>
+        <field name="print_report_name">'%s' % (object.reference_no)</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Book Report Template (Invoice Style Format) -->
+    <template id="report_library_book_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+
+                        <!-- Header Section -->
+                        <h2 class="mb-4">Book Details</h2>
+
+                        <!-- Book Info Section - Two Columns ye comment hain for understanding i wrote this  -->
+                        <div class="row mb-4">
+                            <!-- Left Column -->
+                            <div class="col-6">
+                                <div class="mb-2">
+                                    <strong>BOOK INFO:</strong>
+                                </div>
+                                <div class="mb-1">
+                                    <span t-field="o.name"/>
+                                </div>
+                                <div class="mb-1">
+                                    <span t-field="o.author_id"/>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-6 text-right">
+                                <div class="mb-1">
+                                    <strong>REFERENCE:</strong>
+                                    <span t-field="o.reference_no"/>
+                                </div>
+                                <div class="mb-1" t-if="o.release_date">
+                                    <strong>Date of Release:</strong>
+                                    <span t-field="o.release_date"/>
+                                </div>
+                                <div class="mb-1" t-if="o.category_id">
+                                    <strong>Category:</strong>
+                                    <span t-field="o.category_id"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details Table -->
+                        <table class="table table-sm mt-4 mb-4">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #000;">
+                                    <th class="text-left">DESCRIPTION</th>
+                                    <th class="text-center">LANGUAGE</th>
+                                    <th class="text-center">PAGES</th>
+                                    <th class="text-center">RATING</th>
+                                    <th class="text-right">PRICE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-left">
+                                        <span t-field="o.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.language_id"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.num_pages"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.reader_rating"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="o.price"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Summary Section -->
+                        <div class="row mt-5">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr style="border-top: 1px solid #ccc;">
+                                        <td class="text-right">
+                                            <strong>PRICE:</strong>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="o.price"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-top: 1px solid #ccc;">
+                                        <td class="text-right">
+                                            <strong>BOOK TYPE:</strong>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-if="o.book_type == 'compulsory'">Compulsory</span>
+                                            <span t-if="o.book_type == 'general'">General</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Book Report Template (With Header/Footer - Invoice Style) -->
+    <template id="report_library_book_document_header">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+
+                        <!-- Header Section -->
+                        <h2 class="mb-4">Book Details</h2>
+
+                        <!-- Book Info Section - Two Columns -->
+                        <div class="row mb-4">
+                            <!-- Left Column -->
+                            <div class="col-6">
+                                <div class="mb-2">
+                                    <strong>BOOK INFO:</strong>
+                                </div>
+                                <div class="mb-1">
+                                    <span t-field="o.name"/>
+                                </div>
+                                <div class="mb-1">
+                                    <span t-field="o.author_id"/>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-6 text-right">
+                                <div class="mb-1">
+                                    <strong>REFERENCE:</strong>
+                                    <span t-field="o.reference_no"/>
+                                </div>
+                                <div class="mb-1" t-if="o.release_date">
+                                    <strong>Date of Release:</strong>
+                                    <span t-field="o.release_date"/>
+                                </div>
+                                <div class="mb-1" t-if="o.category_id">
+                                    <strong>Category:</strong>
+                                    <span t-field="o.category_id"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details Table -->
+                        <table class="table table-sm mt-4 mb-4">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #000;">
+                                    <th class="text-left">DESCRIPTION</th>
+                                    <th class="text-center">LANGUAGE</th>
+                                    <th class="text-center">PAGES</th>
+                                    <th class="text-center">RATING</th>
+                                    <th class="text-right">PRICE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-left">
+                                        <span t-field="o.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.language_id"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.num_pages"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.reader_rating"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="o.price"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Summary Section -->
+                        <div class="row mt-5">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr style="border-top: 1px solid #ccc;">
+                                        <td class="text-right">
+                                            <strong>PRICE:</strong>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="o.price"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-top: 1px solid #ccc;">
+                                        <td class="text-right">
+                                            <strong>BOOK TYPE:</strong>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-if="o.book_type == 'compulsory'">Compulsory</span>
+                                            <span t-if="o.book_type == 'general'">General</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

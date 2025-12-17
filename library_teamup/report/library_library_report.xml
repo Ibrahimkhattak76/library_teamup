@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action for Libraries -->
+    <record id="action_report_library_library" model="ir.actions.report">
+        <field name="name">Library Report</field>
+        <field name="model">library.library</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_teamup.report_library_library_document</field>
+        <field name="report_file">library_teamup.report_library_library_document</field>
+        <field name="print_report_name">'%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_library_library"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Action for Libraries with Header/Footer -->
+    <record id="action_report_library_library_header" model="ir.actions.report">
+        <field name="name">Library Report (Header/Footer)</field>
+        <field name="model">library.library</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_teamup.report_library_library_document_header</field>
+        <field name="report_file">library_teamup.report_library_library_document_header</field>
+        <field name="print_report_name">'%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_library_library"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Library Report Template (Without Header/Footer) -->
+    <template id="report_library_library_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+
+                        <h2 class="text-center mb-4">Library Details</h2>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Name:</strong>
+                                <span t-field="o.name"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Address:</strong>
+                                <div t-field="o.street"/>
+                                <div t-field="o.street2" t-if="o.street2"/>
+                                <div>
+                                    <span t-field="o.city"/>
+                                    <span t-field="o.state_id" t-if="o.state_id"/>
+                                    <span t-field="o.zip" t-if="o.zip"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Phone:</strong>
+                                <span t-field="o.phone"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2" t-if="o.country_id">
+                            <div class="col-12">
+                                <strong>Country:</strong>
+                                <span t-field="o.country_id"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2" t-if="o.library_type">
+                            <div class="col-12">
+                                <strong>Type:</strong>
+                                <span t-if="o.library_type == 'internal'">Internal</span>
+                                <span t-if="o.library_type == 'external'">External</span>
+                            </div>
+                        </div>
+
+                        <!-- Books Table -->
+                        <div class="row mt-4" t-if="o.book_ids">
+                            <div class="col-12">
+                                <h4>Books</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Name</th>
+                                            <th>Author</th>
+                                            <th>Price</th>
+                                            <th>Category</th>
+                                            <th>Reader Rating</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.book_ids" t-as="book">
+                                            <td>
+                                                <t t-esc="book_index + 1"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.name"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.author_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.price"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.category_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.reader_rating"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Library Report Template (With Header/Footer) -->
+    <template id="report_library_library_document_header">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+
+                        <h2 class="text-center mb-4">Library Details</h2>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Name:</strong>
+                                <span t-field="o.name"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Address:</strong>
+                                <div t-field="o.street"/>
+                                <div t-field="o.street2" t-if="o.street2"/>
+                                <div>
+                                    <span t-field="o.city"/>
+                                    <span t-field="o.state_id" t-if="o.state_id"/>
+                                    <span t-field="o.zip" t-if="o.zip"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <strong>Phone:</strong>
+                                <span t-field="o.phone"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2" t-if="o.country_id">
+                            <div class="col-12">
+                                <strong>Country:</strong>
+                                <span t-field="o.country_id"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2" t-if="o.library_type">
+                            <div class="col-12">
+                                <strong>Type:</strong>
+                                <span t-if="o.library_type == 'internal'">Internal</span>
+                                <span t-if="o.library_type == 'external'">External</span>
+                            </div>
+                        </div>
+
+                        <!-- Books Table -->
+                        <div class="row mt-4" t-if="o.book_ids">
+                            <div class="col-12">
+                                <h4>Books</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Name</th>
+                                            <th>Author</th>
+                                            <th>Price</th>
+                                            <th>Category</th>
+                                            <th>Reader Rating</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.book_ids" t-as="book">
+                                            <td>
+                                                <t t-esc="book_index + 1"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.name"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.author_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.price"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.category_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="book.reader_rating"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
